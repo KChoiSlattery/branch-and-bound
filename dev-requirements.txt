@@ -1,0 +1,9 @@
+ipykernel
+numpy
+scipy
+tqdm
+cvxpy
+pybnb
+numba
+matplotlib
+mosek
