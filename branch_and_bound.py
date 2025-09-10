@@ -18,6 +18,7 @@ def branch_and_bound(
     show=False,
     count_pruned_endpoints=None,
     count_pruned_endpoints_kw={},
+    atol=1e-12,
     **kwargs
 ):
     # Initialize queue
@@ -44,7 +45,7 @@ def branch_and_bound(
             if is_endpoint(child, **is_endpoint_kw, **kwargs):
                 value = objective(child, **objective_kw, **kwargs)
 
-                if value == best_value:
+                if np.abs(value - best_value) <= atol:
                     # Equality check allows for multiple optimal solutions
                     best_solutions.append(child)
 
@@ -55,7 +56,7 @@ def branch_and_bound(
                 pbar.n += 1
                 pbar.refresh()
             else:
-                lower_bound, upper_bound = bound(child, **bound_kw)
+                lower_bound, upper_bound = bound(child, **bound_kw, **kwargs)
                 # print(child)
                 # print("    ", upper_bound)
                 # print("    ", lower_bound)
@@ -71,6 +72,7 @@ def branch_and_bound(
 
                 else:
                     # Prune this node; do not add it to the queue
+                    # print("    pruned")
                     if show:
                         # Update progress bar
                         if count_pruned_endpoints == None:
